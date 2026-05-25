@@ -34,3 +34,4 @@ g++ -o bin/myvensim src/main.cpp
 RODANDO OS UNIT TESTS 
 g++ -o bin/unit tests/unit/main.cpp tests/unit/unit_tests.cpp
 ./bin/unit
+# FernandaAndrade_E_LuizVictor_Sprint3
