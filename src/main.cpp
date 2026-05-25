@@ -1,7 +1,7 @@
 #include <iostream>
-#include "Sistema.h"
-#include "Fluxo.h"
-#include "Simulador.h"
+#include "System.h"
+#include "Flow.h"
+#include "Model.h"
 
 int main()
 {
@@ -15,7 +15,7 @@ int main()
     Flow f(&A, &B);
 
     // cria o simulador
-    Simulator sim(0, 10, 1);
+    Model sim(0, 10, 1);
 
     // simulador adiciona sistemas e fluxo
     sim.add(&A);

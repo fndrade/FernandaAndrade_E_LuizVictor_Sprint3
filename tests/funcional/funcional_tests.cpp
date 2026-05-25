@@ -1,15 +1,16 @@
 #include <iostream>
 #include <cmath> //fabs que calcula o modulo
+#include <cassert> //assert
 
 //importando as bibliotecas
-#include "../../src/Sistema.h"
-#include "../../src/Fluxo.h"
-#include "../../src/Simulador.h"
+#include "../../src/System.h"
+#include "../../src/Flow.h"
+#include "../../src/Model.h"
 
 
-bool closer(double a, double b, double tolerance = 0.1) {
-    return fabs(a - b) < tolerance;
-}
+bool closer(double a, double b) {
+    return round(a * 10000) == round(b * 10000);
+}//usando round consegue pegar as 4 casas decimais
 
 //Teste 1 EXPONENCIAL
 
@@ -19,7 +20,7 @@ void exponentialFuncionalTest() {
     System pop1("pop1", 100.0);
     System pop2("pop2", 0.0);
 
-    Simulator sim(0, 100, 1);
+    Model sim(0, 100, 1);
 
     sim.add(&pop1);
     sim.add(&pop2);
@@ -29,10 +30,10 @@ void exponentialFuncionalTest() {
 
     sim.exe();
 
-    bool c1 = closer(pop1.getValue(), 36.60);//confere se pop1 aproxima do valor esperado
-    bool c2 = closer(pop2.getValue(), 63.40);//confere se pop2 aproxima do valor esperado
+    assert(closer(pop1.getValue(), 36.6032)); //confere se pop1 aproxima do valor esperado
+    assert(closer(pop2.getValue(), 63.3968)); //confere se pop2 aproxima do valor esperado
 
-    std::cout << (c1 && c2 ? "PASSOU\n\n" : "FALHOU\n\n");
+    std::cout << "PASSOU\n\n";
 }
 
 
@@ -45,7 +46,7 @@ void logisticalFuncionalTest() {
 
     LogisticFlow flow(&p1, &p2, 70);
 
-    Simulator sim(0, 100, 1);
+    Model sim(0, 100, 1);
 
     sim.add(&p1);
     sim.add(&p2);
@@ -53,10 +54,10 @@ void logisticalFuncionalTest() {
 
     sim.exe();
 
-    bool c1 = closer(p2.getValue(), 21.78);
-    bool c2 = closer(p1.getValue(), 88.22);
+    assert(closer(p2.getValue(), 21.7833));
+    assert(closer(p1.getValue(), 88.2167));
 
-    std::cout << (c1 && c2 ? "PASSOU\n\n" : "FALHOU\n\n");
+    std::cout << "PASSOU\n\n";
 }
 
 
@@ -70,7 +71,7 @@ void complexFuncionalTest() {
     System Q4("Q4",0);
     System Q5("Q5",0);
 
-    Simulator sim(0,100,1);
+    Model sim(0,100,1);
 
     sim.add(&Q1);
     sim.add(&Q2);
@@ -92,14 +93,13 @@ void complexFuncionalTest() {
     sim.add(&u);
     sim.add(&v);
 
-
     sim.exe();
 
-    bool c1 = closer(Q1.getValue(),31.85);
-    bool c2 = closer(Q2.getValue(),18.40);
-    bool c3 = closer(Q3.getValue(),77.11);
-    bool c4 = closer(Q4.getValue(),56.17);
-    bool c5 = closer(Q5.getValue(),16.46);
+    assert(closer(Q1.getValue(),31.8513));
+    assert(closer(Q2.getValue(),18.4003));
+    assert(closer(Q3.getValue(),77.1143));
+    assert(closer(Q4.getValue(),56.1728));
+    assert(closer(Q5.getValue(),16.4612));
 
-    std::cout << (c1&&c2&&c3&&c4&&c5 ? "PASSOU\n\n" : "FALHOU\n\n");
+    std::cout << "PASSOU\n\n";
 }
